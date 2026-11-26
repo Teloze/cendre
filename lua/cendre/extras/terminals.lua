@@ -617,6 +617,8 @@ function M.tmux(bg)
 # -ogq will not overwrite user values.
 
 set -g status-style "bg=%s fg=%s"
+# -q: only newer tmux knows this option; older ones skip it instead of erroring.
+set -gq prompt-cursor-colour "%s"
 set -g status-position bottom
 set -g status-justify left
 set -g status-left-length 200
@@ -639,6 +641,7 @@ set -g message-command-style "bg=%s fg=%s"
 set -g mode-style "bg=%s fg=%s"
 ]]):format(bg, GENERATED,
       c.bg2, c.fg,
+      c.ember,
       window_block,
       module_block,
       c.fg_dim, c.warn,
