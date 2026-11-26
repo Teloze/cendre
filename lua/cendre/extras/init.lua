@@ -42,6 +42,7 @@ local PER_DEPTH = {
   ["extras/starship/cendre.toml"] = tools.starship,
   ["extras/fzf/cendre.sh"] = tools.fzf,
   ["extras/eza/cendre.sh"] = tools.eza,
+  ["extras/ls-colors/cendre.sh"] = tools.ls_colors,
   ["extras/herdr/cendre.toml"] = tools.herdr,
   ["extras/bat/cendre.tmTheme"] = tools.bat,
   ["extras/delta/cendre.gitconfig"] = tools.delta,
