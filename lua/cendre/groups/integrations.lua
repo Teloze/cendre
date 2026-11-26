@@ -83,6 +83,9 @@ function M.get(c)
     BlinkCmpSignatureHelpActiveParameter = { fg = c.ember, bold = true },
     BlinkCmpGhostText      = { fg = c.gutter, italic = true },
 
+    -- copilot.vim: ghost text, on par with blink's
+    CopilotSuggestion = { fg = c.gutter, italic = true },
+
     -- fzf-lua
     FzfLuaTitle       = { fg = c.ember, bold = true },
     FzfLuaCursorLine  = { bg = c.bg2 },

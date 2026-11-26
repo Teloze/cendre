@@ -135,8 +135,8 @@ Accepts a table. Every key is optional; pass only what you want to change.
     italic_virtual_text boolean     default false
 
         Italics on the text the editor adds around yours: `LspInlayHint`,
-        `BlinkCmpGhostText`, `GitSignsCurrentLineBlame`, `NoiceVirtualText`
-        and `SnacksDashboardFooter`. No syntax role is italic at any setting,
+        `BlinkCmpGhostText`, `CopilotSuggestion`, `GitSignsCurrentLineBlame`,
+        `NoiceVirtualText` and `SnacksDashboardFooter`. No syntax role is italic at any setting,
         because every role already keeps a real gap from the others, so
         italics carry no information there.
 
