@@ -1380,4 +1380,38 @@ function M.bat(bg)
     table.concat(rules, "\n"))
 end
 
+--- @param bg string
+--- @return string
+function M.ls_colors(bg)
+  local c = palette.get(bg)
+  -- Semantic roles only, no per-extension rules, so a tool that reads LS_COLORS
+  -- (fd, ls, tree) and eza fall back to their own file-type colours. Directories
+  -- are frost because fd paints the directory part of every path with `di`, and
+  -- rg and eza's link paths use frost there. eza keeps ember directories through
+  -- EZA_COLORS, which takes precedence over this.
+  local keys = {
+    { "di", c.frost }, { "ln", c.frost, "3;" }, { "or", c.error, "3;" },
+    { "mi", c.error, "1;" }, { "ex", c.ok, "1;" }, { "pi", c.hint },
+    { "so", c.hint, "1;" }, { "do", c.hint, "1;" }, { "bd", c.brass, "1;4;" },
+    { "cd", c.brass, "1;" }, { "su", c.cinder, "1;4;" }, { "sg", c.cinder, "1;4;" },
+    { "st", c.frost, "1;" }, { "ow", c.frost, "4;" }, { "tw", c.frost, "1;4;" },
+  }
+  local parts = {}
+  for _, k in ipairs(keys) do
+    table.insert(parts, ("%s=%s38;2;%s"):format(k[1], k[3] or "", rgb(k[2])))
+  end
+  return ([[
+# cendre theme for LS_COLORS (fd, ls, tree, and anything else that honours it) · %s
+# %s
+%s
+#
+# Install: source this file from your shell rc.
+#   source /path/to/extras/ls-colors/cendre.sh
+#
+# Semantic roles only. For per-extension colours, use extras/vivid instead.
+
+export LS_COLORS="%s"
+]]):format(bg, LINK, GENERATED, table.concat(parts, ":"))
+end
+
 return M
