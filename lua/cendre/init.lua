@@ -8,8 +8,8 @@ M.config = {
   transparent = false,
   -- The window you are not in drops to bg_deep.
   dim_inactive = false,
-  -- Italics on the text the editor adds around yours: inlay hints, ghost text,
-  -- git blame, Noice virtual text, the dashboard footer. No syntax role is italic
+  -- Italics on the text the editor adds around yours: inlay hints, ghost text
+  -- (blink, Copilot), git blame, Noice virtual text, the dashboard footer. No syntax role is italic
   -- at any setting, since every role already keeps a real gap from the others.
   italic_virtual_text = false,
   italic_comments = true,
@@ -35,7 +35,7 @@ for _, name in ipairs({
   ITALIC[name] = "comment"
 end
 for _, name in ipairs({
-  "LspInlayHint", "BlinkCmpGhostText", "GitSignsCurrentLineBlame",
+  "LspInlayHint", "BlinkCmpGhostText", "CopilotSuggestion", "GitSignsCurrentLineBlame",
   "NoiceVirtualText", "SnacksDashboardFooter", "PreInsert",
 }) do
   ITALIC[name] = "virtual"

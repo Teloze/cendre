@@ -539,6 +539,7 @@ check("the italic switches do what the options table says", function()
     want("SpecialComment", comment, "a special comment is still a comment")
     want("LspInlayHint", virtual, "virtual text follows italic")
     want("BlinkCmpGhostText", virtual, "ghost text is virtual text")
+    want("CopilotSuggestion", virtual, "Copilot ghost text is virtual text")
     want("Italic", markup, "this group carries no fg: stripped, it means nothing")
     want("@markup.italic", markup, "*emphasis* has to stay emphasised")
   end
