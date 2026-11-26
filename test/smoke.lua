@@ -544,6 +544,27 @@ check("the italic switches do what the options table says", function()
   end
 end)
 
+check("virtual_text_bg = false strips virtual text grounds, and only those", function()
+  local STRIPPED = {
+    "DiagnosticVirtualTextError", "DiagnosticVirtualTextWarn",
+    "DiagnosticVirtualTextInfo", "DiagnosticVirtualTextHint",
+    "DiagnosticVirtualTextOk", "LspInlayHint",
+  }
+  for _, on in ipairs({ true, false }) do
+    reload()
+    require("cendre").setup({ background = "hard", virtual_text_bg = on })
+    require("cendre").load()
+    for _, group in ipairs(STRIPPED) do
+      local hl = vim.api.nvim_get_hl(0, { name = group })
+      assert((hl.bg ~= nil) == on,
+        ("virtual_text_bg=%s: %s bg is %s"):format(tostring(on), group, tostring(hl.bg)))
+      assert(hl.fg, group .. " lost its fg")
+    end
+    assert(vim.api.nvim_get_hl(0, { name = "LspReferenceText" }).bg,
+      "LspReferenceText lost its ground: that ground is the highlight")
+  end
+end)
+
 check("the old italic option still works, and says it is going away", function()
   reload()
   local told
