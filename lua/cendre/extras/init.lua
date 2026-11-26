@@ -44,6 +44,7 @@ local PER_DEPTH = {
   ["extras/fzf/cendre.sh"] = tools.fzf,
   ["extras/eza/cendre.sh"] = tools.eza,
   ["extras/ls-colors/cendre.sh"] = tools.ls_colors,
+  ["extras/vivid/cendre.yml"] = tools.vivid,
   ["extras/herdr/cendre.toml"] = tools.herdr,
   ["extras/bat/cendre.tmTheme"] = tools.bat,
   ["extras/delta/cendre.gitconfig"] = tools.delta,

@@ -1414,4 +1414,117 @@ export LS_COLORS="%s"
 ]]):format(bg, LINK, GENERATED, table.concat(parts, ":"))
 end
 
+--- @param bg string
+--- @return string
+function M.vivid(bg)
+  local c = palette.get(bg)
+  local function hex(v) return v:gsub("^#", "") end
+  -- Tuned so fd reads like eza and ripgrep: fd paints the directory part of every
+  -- path with `di`, and both eza (link paths) and rg (paths) use frost there, so
+  -- directories are frost here. eza keeps its own ember directories through
+  -- EZA_COLORS. Executables are ok green, links frost, broken things error red.
+  -- File types stay uncoloured: eza reads LS_COLORS for names too, so colouring
+  -- them here would repaint eza as well. Only the semantic roles carry colour.
+  return ([[
+# cendre theme for vivid (https://github.com/sharkdp/vivid) · %s
+# %s
+%s
+#
+# Install, then export LS_COLORS (read by fd, ls, tree, and anything else
+# that honours it):
+#   mkdir -p ~/.config/vivid/themes
+#   cp /path/to/extras/vivid/cendre.yml ~/.config/vivid/themes/
+#   export LS_COLORS="$(vivid generate cendre)"
+
+colors:
+  ok: "%s"
+  error: "%s"
+  frost: "%s"
+  hint: "%s"
+  brass: "%s"
+  cinder: "%s"
+
+core:
+  normal_text: {}
+  regular_file: {}
+  reset_to_normal: {}
+  directory:
+    foreground: frost
+  sticky:
+    foreground: frost
+    font-style: bold
+  other_writable:
+    foreground: frost
+    font-style: underline
+  sticky_other_writable:
+    foreground: frost
+    font-style: [bold, underline]
+  executable_file:
+    foreground: ok
+    font-style: bold
+  setuid:
+    foreground: cinder
+    font-style: [bold, underline]
+  setgid:
+    foreground: cinder
+    font-style: [bold, underline]
+  symlink:
+    foreground: frost
+    font-style: italic
+  broken_symlink:
+    foreground: error
+    font-style: italic
+  missing_symlink_target:
+    foreground: error
+    font-style: bold
+  multi_hard_link: {}
+  fifo:
+    foreground: hint
+  socket:
+    foreground: hint
+    font-style: bold
+  door:
+    foreground: hint
+    font-style: bold
+  block_device:
+    foreground: brass
+    font-style: [bold, underline]
+  character_device:
+    foreground: brass
+    font-style: bold
+  file_with_capability: {}
+text:
+  special:
+    font-style: bold
+  todo:
+    font-style: bold
+  licenses: {}
+  configuration:
+    font-style: regular
+  other: {}
+markup:
+  font-style: regular
+programming:
+  source:
+    font-style: regular
+  tooling:
+    font-style: regular
+media:
+  font-style: regular
+office:
+  font-style: regular
+archives:
+  font-style: regular
+executable:
+  font-style: regular
+  windows:
+    foreground: ok
+    font-style: bold
+unimportant:
+  font-style: faint
+]]):format(bg, LINK, GENERATED,
+    hex(c.ok), hex(c.error), hex(c.frost), hex(c.hint),
+    hex(c.brass), hex(c.cinder))
+end
+
 return M
