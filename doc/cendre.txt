@@ -144,6 +144,17 @@ Accepts a table. Every key is optional; pass only what you want to change.
         whole theme and never was one, so it is now an alias that warns
         through |vim.deprecate()|, and it goes away in 2.0.
 
+    virtual_text_bg     boolean     default true
+
+        Paints a tinted ground under `DiagnosticVirtualText*` and
+        `LspInlayHint`. Set it to false and they keep their foreground only,
+        sitting on whatever ground the window has: the `dim_inactive` ground
+        in a background split, the terminal under `transparent = true`. The
+        foreground and the diagnostic prefix already say what they are.
+
+        `LspReference*` keeps its ground either way, since that ground is the
+        whole highlight.
+
     italic_comments     boolean     default true
 
         Italics on comments, and on everything the editor treats as one:
@@ -385,7 +396,8 @@ them useful:
     2. `on_colors` mutates it
     3. every highlight group is built from the result
     4. `dim_inactive` lowers `NormalNC`, `transparent` strips backgrounds,
-       the italic switches apply
+       `virtual_text_bg` strips virtual text grounds, the italic switches
+       apply
     5. `on_highlights` runs, and wins
 
 So `on_colors` is for changing a colour everywhere at once, and

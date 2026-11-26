@@ -124,6 +124,7 @@ lualine picks it up with `options.theme = "cendre"`, or leave `"auto"`.
 | `transparent`     | `false`    | strips Normal, floats and the statusline; plugin windows follow |
 | `dim_inactive`    | `false`    | the window you are not in drops to `bg_deep`               |
 | `italic_virtual_text` | `false` | italics on inlay hints, ghost text, git blame, the dashboard footer |
+| `virtual_text_bg` | `true`     | tinted grounds under diagnostic virtual text and inlay hints |
 | `italic_comments` | `true`     | italics on comments, independently of the above             |
 | `on_colors`       | noop       | `function(colors)` mutates the palette before highlights  |
 | `on_highlights`   | noop       | `function(highlights, colors)` gets the last word         |

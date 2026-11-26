@@ -12,6 +12,10 @@ M.config = {
   -- (blink, Copilot), git blame, Noice virtual text, the dashboard footer. No syntax role is italic
   -- at any setting, since every role already keeps a real gap from the others.
   italic_virtual_text = false,
+  -- Tinted grounds under diagnostic virtual text and inlay hints. Off lets them
+  -- sit on whatever ground the window has, dimmed or transparent included; the
+  -- fg and the diagnostic prefix already say what they are.
+  virtual_text_bg = true,
   italic_comments = true,
   on_colors = function(colors) end,
   on_highlights = function(highlights, colors) end,
@@ -120,6 +124,18 @@ function M.load()
     for _, name in ipairs(strip) do
       if highlights[name] then
         highlights[name].bg = "NONE"
+      end
+    end
+  end
+
+  if not M.config.virtual_text_bg then
+    for _, name in ipairs({
+      "DiagnosticVirtualTextError", "DiagnosticVirtualTextWarn",
+      "DiagnosticVirtualTextInfo", "DiagnosticVirtualTextHint",
+      "DiagnosticVirtualTextOk", "LspInlayHint",
+    }) do
+      if highlights[name] then
+        highlights[name].bg = nil
       end
     end
   end
