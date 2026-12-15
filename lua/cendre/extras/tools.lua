@@ -191,6 +191,12 @@ theme[selected_fg]="%s"
 theme[inactive_fg]="%s"
 theme[graph_text]="%s"
 theme[meter_bg]="%s"
+theme[followed_bg]="%s"
+theme[followed_fg]="%s"
+theme[proc_follow_bg]="%s"
+theme[proc_pause_bg]="%s"
+theme[proc_banner_bg]="%s"
+theme[proc_banner_fg]="%s"
 
 theme[proc_misc]="%s"
 theme[cpu_box]="%s"
@@ -237,6 +243,7 @@ theme[process_mid]="%s"
 theme[process_end]="%s"
 ]]):format(bg, LINK, GENERATED,
     c.bg0, c.fg, c.fg, c.ember, c.bg2, c.fg, c.comment, c.fg_dim, c.bg3,
+    c.vis, c.fg, c.vis, c.vis, c.vis, c.fg,
     c.ember, c.ember, c.frost, c.sap, c.brass, c.bg3,
     c.frost, c.brass, c.cinder,
     c.frost, c.brass, c.cinder,
