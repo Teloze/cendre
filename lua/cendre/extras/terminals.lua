@@ -635,8 +635,8 @@ set -g window-status-activity-style "fg=%s"
 set -g pane-border-style "fg=%s"
 set -g pane-active-border-style "fg=%s"
 
-set -g message-style "bg=%s fg=%s"
-set -g message-command-style "bg=%s fg=%s"
+set -g message-style "bg=%s fg=%s fill=%s"
+set -g message-command-style "bg=%s fg=%s fill=%s"
 
 set -g mode-style "bg=%s fg=%s"
 ]]):format(bg, GENERATED,
@@ -646,8 +646,8 @@ set -g mode-style "bg=%s fg=%s"
       module_block,
       c.fg_dim, c.warn,
       c.bg3, c.ember,
-      c.bg2, c.fg,
-      c.bg2, c.fg,
+      c.bg2, c.fg, c.bg2,
+      c.bg2, c.fg, c.bg2,
       c.vis, c.fg)
 end
 
